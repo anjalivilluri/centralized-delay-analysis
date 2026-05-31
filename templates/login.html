@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Centralized Delay Analysis
+
+    </title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+   
+</head>
+
+<body class="login-page">
+
+<!-- TOPBAR -->
+
+<div class="topbar login-topbar">
+
+    <div>
+
+        🏭 Visakhapatnam Steel Plant
+
+    </div>
+
+    <div class="role-box">
+
+        👨 System Administrator
+
+    </div>
+
+</div>
+
+
+<!-- SAFETY BAR -->
+
+<div class="safety-bar">
+
+    ⚠ AUTHORIZED PERSONNEL ONLY *  FOLLOW STANDARD OPERATING PROCEDURES ⚠
+
+</div>
+
+
+<!-- MAIN CONTAINER -->
+
+<div class="main-container">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-panel">
+
+
+        <!-- LOGO -->
+
+        <img src="{{ url_for('static',
+        filename='logo.png') }}"
+        class="logo">
+
+
+        <!-- TITLES -->
+
+        <h1>
+
+            VISAKHAPATNAM STEEL PLANT
+
+        </h1>
+
+        <h2>
+
+            Centralized Delay Analysis System
+
+        </h2>
+
+
+        <!-- STATUS -->
+
+        <div class="status-section">
+
+            <div class="status-card green">
+
+                🟢 RMHP RUNNING
+
+            </div>
+
+            <div class="status-card red">
+
+                🔴 SMS DELAY
+
+            </div>
+
+            <div class="status-card blue">
+
+                🔵 WRM ACTIVE
+
+            </div>
+
+        </div>
+
+
+        <!-- PLANT IMAGES -->
+
+        <div class="image-grid">
+
+            <img src="{{ url_for('static',
+            filename='plant1.jpg') }}">
+
+            <img src="{{ url_for('static',
+            filename='plant2.jpg') }}">
+
+            <img src="{{ url_for('static',
+            filename='plant3.jpg') }}">
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE LOGIN -->
+
+    <div class="login-panel">
+
+        <div class="login-box">
+
+            <h1>
+
+                Employee Login
+
+            </h1>
+
+
+            <form action="/login"
+            method="POST">
+
+
+                <!-- EMPLOYEE -->
+
+                <label>
+
+                    👨 Employee Number
+
+                </label>
+
+                <input type="text"
+                name="emp_no"
+                placeholder="Enter Employee Number"
+                autocomplete="username"
+                required>
+
+
+                <label>
+🔒 Password
+</label>
+
+<input type="password"
+name="password"
+placeholder="Enter Password"
+required>
+                
+
+
+                <!-- CAPTCHA -->
+
+                <label>
+
+                    🔐 Security Captcha
+
+                </label>
+
+
+                <div class="captcha-box">
+
+                    <div class="captcha-text">
+
+                        {{ captcha }}
+
+                    </div>
+
+                    <a href="/"
+                    class="refresh-btn">
+
+                        ↻
+
+                    </a>
+
+                </div>
+
+
+                <input type="text"
+                name="captcha"
+                placeholder="Enter Captcha"
+                required>
+
+
+                <!-- BUTTON -->
+
+                <button type="submit">
+
+                    LOGIN
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE TITLE -->
+
+<h1 class="page-title">
+    Delay Entry System
+</h1>
+
+<!-- QUICK STATS -->
+
+<h3 class="stats-heading">
+    Quick Statistics
+</h3>
+
+<div class="stats-container">
+
+    <div class="stat-box red-box">
+        <h4>Today's Delays</h4>
+        <p>{{ today_count }}</p>
+    </div>
+
+    <div class="stat-box green-box">
+        <h4>This Month</h4>
+        <p>{{ month_count }}</p>
+    </div>
+
+    <div class="stat-box blue-box">
+        <h4>Total Records</h4>
+        <p>{{ total_count }}</p>
+    </div>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="top-action">
+
+    <button
+type="button"
+class="new-delay-btn"
+onclick="toggleForm()">
+
+        + New Delay Record
+
+    </button>
+
+</div>
+
+<!-- FORM -->
+
+<div class="form-card"
+id="delayForm"
+
+{% if selected_shop or selected_equipment %}
+style="display:block;"
+{% else %}
+style="display:none;"
+{% endif %}>
+
+    <h2>
+        New Delay Record
+    </h2>
+
+    <!-- SHOP FILTER FORM -->
+
+    <!-- SHOP FILTER FORM -->
+
+<form method="GET">
+
+    <div class="form-grid">
+
+        <!-- SHOP -->
+
+        <div class="form-group">
+
+            <label>
+                Shop / Department
+            </label>
+
+            <select
+            name="shop_desc"
+            id="shop_desc">
+
+                <option value="">
+                    -- Select Shop --
+                </option>
+
+                {% for shop in shops %}
+
+                <option
+                value="{{ shop.shop_desc }}"
+
+                {% if selected_shop == shop.shop_desc %}
+                selected
+                {% endif %}>
+
+                    {{ shop.shop_desc }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- EQUIPMENT -->
+
+        <div class="form-group">
+
+            <label>
+                Equipment Name
+            </label>
+
+            <select
+            name="eqpt_code"
+            id="eqpt_code">
+
+                <option value="">
+                    -- Select Equipment --
+                </option>
+
+                {% for eq in equipments %}
+
+                <option
+                value="{{ eq.eqpt_code }}"
+
+                {% if selected_equipment == eq.eqpt_code %}
+                selected
+                {% endif %}>
+
+                    {{ eq.eqpt_code }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- FILTER BUTTON -->
+
+    <div class="button-group">
+
+        <button
+        type="submit"
+        class="submit-btn">
+
+            Load Data
+
+        </button>
+
+    </div>
+
+</form>
+
+    <!-- MAIN SAVE FORM -->
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <!-- HIDDEN SHOP -->
+
+            <input
+            type="hidden"
+            name="shop_desc"
+            value="{{ selected_shop }}">
+
+            <!-- HIDDEN EQUIPMENT -->
+
+            <input
+            type="hidden"
+            name="eqpt_code"
+            value="{{ selected_equipment }}">
+
+
+
+            <!-- SUB EQUIPMENT -->
+
+            <div class="form-group">
+
+                <label>
+                    Sub Equipment
+                </label>
+
+                <select
+                name="sub_eqpt_code"
+                required>
+
+                    <option value="">
+                        -- Select Sub Equipment --
+                    </option>
+
+                    {% for sub in subequipments %}
+
+                    <option
+                    value="{{ sub.sub_eqpt_code }}">
+
+                        {{ sub.sub_eqpt_code }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- AGENCY -->
+
+            <div class="form-group">
+
+                <label>
+                    Agency
+                </label>
+
+                <select
+                name="agency"
+                required>
+
+                    <option value="">
+                        -- Select Agency --
+                    </option>
+
+                    <option>Mechanical</option>
+                    <option>Electrical</option>
+                    <option>Operations</option>
+                    <option>Shutdown</option>
+                    <option>Safety</option>
+                    <option>Production</option>
+                    <option>Maintenance</option>
+                    <option>Instrumentation</option>
+                    <option>Utility</option>
+
+                </select>
+
+            </div>
+
+            <!-- DELAY FROM -->
+
+            <div class="form-group">
+
+                <label>
+                    Delay From
+                </label>
+
+                <input
+                type="datetime-local"
+                name="delay_from"
+                required>
+
+            </div>
+
+            <!-- DELAY UPTO -->
+
+            <div class="form-group">
+
+                <label>
+                    Delay Upto
+                </label>
+
+                <input
+                type="datetime-local"
+                name="delay_upto"
+                required>
+
+            </div>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+
+        <div class="description-box">
+
+            <label>
+                Delay Description
+            </label>
+
+            <textarea
+            name="delay_reason"
+            placeholder="Describe delay..."
+            required></textarea>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="button-group">
+
+            <button
+            type="submit"
+            class="submit-btn">
+
+                Submit Record
+
+            </button>
+
+            
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-box">
+
+    <h2>
+        Recent Delay Entries
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>DATE</th>
+                <th>SHOP</th>
+                <th>EQUIPMENT</th>
+                <th>SUB EQUIPMENT</th>
+                <th>AGENCY</th>
+                <th>DESCRIPTION</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for row in recent_data %}
+
+            <tr>
+
+                <td>{{ row.delay_date }}</td>
+
+                <td>{{ row.shop_desc }}</td>
+
+                <td>{{ row.eqpt_code }}</td>
+
+                <td>{{ row.sub_eqpt_code }}</td>
+
+                <!-- AGENCY COLORS -->
+
+                <td>
+
+                  {% if row.agency == 'Mechanical' %}
+
+                    <span class="mechanical">
+                    Mechanical
+                   </span>
+
+                  {% elif row.agency == 'Electrical' %}
+
+                   <span class="electrical">
+                     Electrical
+                  </span>
+
+                 {% elif row.agency == 'Operations' %}
+
+                  <span class="operations">
+                  Operations
+                  </span>
+
+                 {% elif row.agency == 'Shutdown' %}
+
+                  <span class="shutdown">
+                   Shutdown
+                  </span>
+
+                 {% elif row.agency == 'Safety' %}
+
+                  <span class="safety">
+                  Safety
+                  </span>
+
+                   {% elif row.agency == 'Production' %}
+
+                  <span class="production">
+                   Production
+                  </span>
+
+                  {% elif row.agency == 'Maintenance' %}
+
+                  <span class="maintenance">
+                   Maintenance
+                 </span>
+
+                  {% elif row.agency == 'Instrumentation' %}
+
+                    <span class="instrumentation">
+                  Instrumentation
+                  </span>
+
+                 {% elif row.agency == 'Utility' %}
+
+                  <span class="utility">
+                  Utility
+                  </span>
+
+                 {% else %}
+
+                 <span class="operations">
+
+                 {{ row.agency }}
+
+                 </span>
+
+                 {% endif %}
+
+                 </td>
+
+                <td>
+                    {{ row.delay_reason }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- TOGGLE -->
+
+<script>
+
+function toggleForm(){
+
+    let form = document.getElementById("delayForm");
+
+    if(form.style.display === "none"){
+
+        form.style.display = "block";
+
+    }else{
+
+        form.style.display = "none";
+    }
+}
+
+</script>
+
+{% endblock %}

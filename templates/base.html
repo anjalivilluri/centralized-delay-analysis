@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Steel Plant System</title>
+
+
+    <!-- MAIN CSS -->
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='main.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='user.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="main-container">
+
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+
+            <!-- LOGO SECTION -->
+
+            <div class="logo-section">
+
+                <img src="{{ url_for('static', filename='logo.png') }}"
+                class="logo">
+
+
+                <h2>VSP</h2>
+
+
+                <p>
+
+                    Centralized Delay Analysis
+
+                </p>
+
+            </div>
+
+
+            <!-- MENU -->
+
+            <div class="menu">
+
+
+                <a href="/dashboard">
+
+                    🏠 Dashboard
+
+                </a>
+
+
+                <a href="/delay_entry">
+
+                    ⏱ Delay Entry
+
+                </a>
+
+
+                <a href="/user_management">
+
+                    👨‍💼 User Management
+
+                </a>
+
+
+                <a href="/reports">
+
+                    📊 Delay Reports
+
+                </a>
+
+
+                <a href="/logout">
+
+                    🚪 Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+
+            <!-- TOPBAR -->
+
+<div class="topbar">
+
+    <h2>
+
+        Steel Plant System
+
+    </h2>
+
+
+    {% if request.args.get('show_admin') == 'true' %}
+
+        <a href="{{ request.path }}"
+        class="user-box">
+
+            Close
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ request.path }}?show_admin=true"
+        class="user-box">
+
+            Admin
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ADMIN DETAILS -->
+
+{% if request.args.get('show_admin') == 'true' %}
+
+<div class="admin-profile-card">
+
+    <h2>👨‍💼 Admin Details</h2>
+
+    <div class="admin-row">
+
+        <label>Employee Name</label>
+
+        <p>{{ session['user'] }}</p>
+
+    </div>
+
+
+    <div class="admin-row">
+
+        <label>Department</label>
+
+        <p>{{ session['department'] }}</p>
+
+    </div>
+
+
+    <div class="admin-row">
+
+        <label>Role</label>
+
+        <p>Administrator</p>
+
+    </div>
+
+
+    <div class="admin-row">
+
+        <label>Status</label>
+
+        <p>ACTIVE</p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+            <!-- PAGE CONTENT -->
+
+            {% block content %}
+            {% endblock %}
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

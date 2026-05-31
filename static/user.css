@@ -1,0 +1,502 @@
+/* =========================
+   USER MANAGEMENT PAGE
+========================= */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#edf1f5;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.page-title{
+
+    font-size:34px;
+
+    color:#0b2c5f;
+
+    margin-bottom:25px;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   TOP ACTIONS
+========================= */
+
+.top-actions{
+
+    margin-bottom:20px;
+}
+
+
+/* ADD BUTTON */
+
+.add-btn{
+
+    background:#007bff;
+
+    color:white;
+
+    padding:12px 24px;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:0.3s;
+}
+
+.add-btn:hover{
+
+    background:#0056cc;
+}
+
+
+/* =========================
+   FORM BOX
+========================= */
+
+.form-box{
+
+    width:100%;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+    box-sizing:border-box;
+
+    overflow-x:auto;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   FORM TITLE
+========================= */
+
+.form-box h2{
+
+    margin-top:0;
+
+    margin-bottom:20px;
+
+    color:#1f2d3d;
+}
+
+
+/* =========================
+   FORM GRID
+========================= */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+}
+
+
+/* =========================
+   LABELS
+========================= */
+
+.form-grid label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+    color:#1f2d3d;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-grid input,
+.form-grid select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:14px;
+
+    background:white;
+
+    box-sizing:border-box;
+}
+
+
+/* INPUT FOCUS */
+
+.form-grid input:focus,
+.form-grid select:focus{
+
+    outline:none;
+
+    border-color:#007bff;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+
+    background:#0b2c5f;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+
+    background:#123d7a;
+}
+
+
+/* CLEAR BUTTON */
+
+.btn-clear{
+
+    background:#dc3545;
+
+    color:white;
+
+    padding:12px 24px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.btn-clear:hover{
+
+    background:#b52a37;
+}
+
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+
+.table-box{
+
+    width:100%;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    overflow-x:auto;
+
+    box-sizing:border-box;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+table{
+
+    width:100%;
+
+    min-width:1000px;
+
+    border-collapse:collapse;
+}
+
+
+/* TABLE HEADER */
+
+table th{
+
+    background:#0b2c5f;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    white-space:nowrap;
+}
+
+
+/* TABLE DATA */
+
+table td{
+
+    padding:14px;
+
+    border-bottom:1px solid #ddd;
+
+    text-align:center;
+
+    font-size:14px;
+
+    white-space:nowrap;
+}
+
+
+/* ROW HOVER */
+
+table tr:hover{
+
+    background:#f5f9ff;
+}
+
+
+/* =========================
+   ROLE BOX
+========================= */
+
+.role-box{
+
+    background:#dbeafe;
+
+    color:#0b2c5f;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+    display:inline-block;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.active-status{
+
+    background:#d4edda;
+
+    color:green;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+    display:inline-block;
+}
+
+.inactive-status{
+
+    background:#f8d7da;
+
+    color:red;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+
+    display:inline-block;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.edit-btn{
+
+    background:#f9a825;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:0.3s;
+}
+
+.edit-btn:hover{
+
+    background:#d48806;
+}
+
+
+/* DEACTIVATE */
+
+.deactivate-btn{
+
+    background:#e53935;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:0.3s;
+}
+
+.deactivate-btn:hover{
+
+    background:#c62828;
+}
+
+
+/* ACTIVATE */
+
+.activate-btn{
+
+    background:#43a047;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:0.3s;
+}
+
+.activate-btn:hover{
+
+    background:#2e7d32;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:900px){
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+
+        font-size:28px;
+    }
+
+    .form-box,
+    .table-box{
+
+        padding:15px;
+    }
+
+    table{
+
+        min-width:900px;
+    }
+}
+
+
+/* =========================
+   MOBILE DEVICES
+========================= */
+
+@media(max-width:600px){
+
+    .page-title{
+
+        font-size:22px;
+    }
+
+    .add-btn,
+    .btn,
+    .btn-clear{
+
+        width:100%;
+
+        text-align:center;
+
+        margin-bottom:10px;
+    }
+
+    table{
+
+        min-width:800px;
+    }
+}

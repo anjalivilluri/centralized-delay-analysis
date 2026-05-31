@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- =====================================================
+     REPORT MAIN CONTAINER
+===================================================== -->
+
+<div class="report-container">
+
+    <!-- =====================================================
+         TOP HEADER
+    ===================================================== -->
+
+    <div class="report-header">
+
+        <h1>
+            📊 Delay Reports Dashboard
+        </h1>
+
+        <!-- RIGHT SIDE BUTTONS -->
+
+        <div class="report-buttons">
+
+            <a href="/reports?view=table"
+               class="tab-btn">
+
+               📋 Tabular
+
+            </a>
+
+            <a href="/reports?view=graph"
+               class="graph-btn">
+
+               📈 Graphical
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         FILTER SECTION
+    ===================================================== -->
+
+    <div class="filter-box">
+
+        <form method="GET" action="/reports">
+
+            <div class="filter-grid">
+
+                <!-- SHOP -->
+
+                <div class="filter-group">
+
+                    <label>
+                        🏭 Shop / Department
+                    </label>
+
+                    <select name="shop">
+
+                        <option value="">
+                            All Shops
+                        </option>
+
+                        {% for s in shop_list %}
+
+                        <option value="{{ s.shop_desc }}">
+
+                            {{ s.shop_desc }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- AGENCY -->
+
+                <div class="filter-group">
+
+                    <label>
+                        🏢 Agency
+                    </label>
+
+                    <select name="agency">
+
+                        <option value="">
+                            All Agencies
+                        </option>
+
+                        {% for a in agency_list %}
+
+                        <option value="{{ a.agency }}">
+
+                            {{ a.agency }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- FROM DATE -->
+
+                <div class="filter-group">
+
+                    <label>
+                        📅 From Date
+                    </label>
+
+                    <input type="date"
+                           name="from_date">
+
+                </div>
+
+                <!-- TO DATE -->
+
+                <div class="filter-group">
+
+                    <label>
+                        📅 To Date
+                    </label>
+
+                    <input type="date"
+                           name="to_date">
+
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="report-action-buttons">
+
+                <button type="submit"
+                        class="generate-btn">
+
+                    ⚡ Generate Report
+
+                </button>
+
+                <a href="/export_csv"
+                   class="csv-btn">
+
+                    📥 Export CSV
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- =====================================================
+         SUMMARY CARDS
+    ===================================================== -->
+
+    <div class="report-cards">
+
+        <!-- TOTAL HOURS -->
+
+        <div class="report-card blue">
+
+            <h2>
+                ⏱ Total Delay Hours
+            </h2>
+
+            <p>
+                {{ total_hours }}
+            </p>
+
+        </div>
+
+        <!-- TOTAL RECORDS -->
+
+        <div class="report-card green">
+
+            <h2>
+                📄 Total Records
+            </h2>
+
+            <p>
+                {{ total_records }}
+            </p>
+
+        </div>
+
+        <!-- SHOPS -->
+
+        <div class="report-card orange">
+
+            <h2>
+                🏭 Shops Affected
+            </h2>
+
+            <p>
+                {{ shops }}
+            </p>
+
+        </div>
+
+        <!-- MAX DELAY -->
+
+        <div class="report-card red">
+
+            <h2>
+                🚨 Max Delay
+            </h2>
+
+            <p>
+                {{ max_delay }} Hrs
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         TABLE VIEW
+    ===================================================== -->
+
+    {% if view == 'table' %}
+
+    <div class="table-box">
+
+        <h2>
+            📋 Delay Records
+        </h2>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+
+                        <th>Date</th>
+
+                        <th>Shop</th>
+
+                        <th>Equipment</th>
+
+                        <th>Sub Equipment</th>
+
+                        <th>Agency</th>
+
+                        <th>Reason</th>
+
+                        <th>Duration (Hrs)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in reports %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ row.delay_from }}
+                        </td>
+
+                        <td>
+                            {{ row.shop_desc }}
+                        </td>
+
+                        <td>
+                            {{ row.eqpt_code }}
+                        </td>
+
+                        <td>
+                            {{ row.sub_eqpt_code }}
+                        </td>
+
+                        <td>
+
+                            {% if row.agency == 'Mechanical' %}
+
+                            <span class="mechanical">
+
+                                Mechanical
+
+                            </span>
+
+                            {% elif row.agency == 'Electrical' %}
+
+                            <span class="electrical">
+
+                                Electrical
+
+                            </span>
+
+                            {% elif row.agency == 'Shutdown' %}
+
+                            <span class="shutdown">
+
+                                Shutdown
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="operations">
+
+                                {{ row.agency }}
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ row.delay_reason }}
+                        </td>
+
+                        <td>
+
+                            <span class="shutdown">
+
+                                {{ row.duration }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- =====================================================
+         GRAPHICAL VIEW
+    ===================================================== -->
+
+    {% if view == 'graph' %}
+
+<div class="graph-container"><h2>
+    📈 Delay Analysis Graphical Report
+</h2>
+
+{% for row in graph_data %}
+
+<div class="graph-row">
+
+    <!-- LABEL -->
+
+    <div class="graph-label">
+
+        {{ row.agency }}
+
+    </div>
+
+    <!-- BAR AREA -->
+
+    <div class="graph-bar">
+
+        <!-- FILL BAR -->
+
+        <div class="graph-fill">
+
+    {{ row.total }}
+
+</div>
+
+            {{ row.total }} Hrs
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>{% endif %}
+</div>
+
+{% endblock %}

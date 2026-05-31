@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE TITLE -->
+
+<div class="dashboard-header">
+
+    <h1 class="dashboard-title">
+
+        Centralized Delay Analysis Dashboard
+
+    </h1>
+
+</div>
+
+
+<!-- DASHBOARD GRID -->
+
+<div class="dashboard-grid">
+
+
+    <!-- DELAY ENTRY CARD -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+
+            📝
+
+        </div>
+
+        <h2>
+
+            Delay Entry
+
+        </h2>
+
+        <p>
+
+            Enter new plant delay records,
+            equipment delays and shutdown details.
+
+        </p>
+
+        <a href="/delay_entry"
+        class="card-btn">
+
+            Open Page
+
+        </a>
+
+    </div>
+
+
+
+    <!-- USER MANAGEMENT CARD -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+
+            👨‍💼
+
+        </div>
+
+        <h2>
+
+            User Management
+
+        </h2>
+
+        <p>
+
+            Add employees, manage departments,
+            roles and access controls.
+
+        </p>
+
+        <a href="/user_management"
+        class="card-btn">
+
+            Open Page
+
+        </a>
+
+    </div>
+
+
+
+    <!-- REPORTS CARD -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+
+            📊
+
+        </div>
+
+        <h2>
+
+            Delay Reports
+
+        </h2>
+
+        <p>
+
+            View reports, delay history,
+            shutdown analysis and statistics.
+
+        </p>
+
+        <a href="/reports"
+        class="card-btn">
+
+            Open Page
+
+        </a>
+
+    </div>
+
+
+
+    <!-- LOGOUT CARD -->
+
+    <div class="dashboard-card logout-card">
+
+        <div class="card-icon">
+
+            🚪
+
+        </div>
+
+        <h2>
+
+            Logout
+
+        </h2>
+
+        <p>
+
+            Securely logout from
+            the steel plant system.
+
+        </p>
+
+        <a href="/logout"
+        class="card-btn logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

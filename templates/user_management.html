@@ -1,0 +1,445 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+
+    <h1 class="page-title">
+
+        👨‍💼 User Management System
+
+    </h1>
+
+</div>
+
+
+<!-- TOP ACTION BUTTON -->
+
+<div class="top-actions">
+
+    <a href="/show_add_user"
+    class="add-btn">
+
+        + Add New Employee
+
+    </a>
+
+</div>
+
+
+<!-- =========================
+ADD / EDIT FORM
+========================= -->
+
+{% if show_form %}
+
+<div class="form-box">
+
+    {% if edit_user %}
+
+        <h2>Edit Employee</h2>
+
+        <form action="/update_user/{{ edit_user.id }}"
+        method="POST">
+
+    {% else %}
+
+        <h2>Add New Employee</h2>
+
+        <form action="/add_user"
+        method="POST">
+
+    {% endif %}
+
+
+        <div class="form-grid">
+
+            <!-- EMPLOYEE NUMBER -->
+
+            <div>
+
+                <label>Employee Number</label>
+
+                <input type="text"
+                name="emp_no"
+
+                value="{% if edit_user %}{{ edit_user.emp_no }}{% endif %}"
+
+                placeholder="Enter Employee Number"
+
+                required>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div>
+
+                <label>Password</label>
+
+                <input type="password"
+                name="password"
+
+                value="{% if edit_user %}{{ edit_user.password }}{% endif %}"
+
+                placeholder="Enter Password"
+
+                required>
+
+            </div>
+
+
+            <!-- EMPLOYEE NAME -->
+
+            <div>
+
+                <label>Employee Name</label>
+
+                <input type="text"
+                name="emp_name"
+
+                value="{% if edit_user %}{{ edit_user.emp_name }}{% endif %}"
+
+                placeholder="Enter Employee Name"
+
+                required>
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div>
+
+                <label>Department</label>
+
+                <select name="department" required>
+
+                    <option value="">Select Department</option>
+
+                    <option value="SMS"
+                    {% if edit_user and edit_user.department == 'SMS' %}selected{% endif %}>
+                    SMS
+                    </option>
+
+                    <option value="WRM"
+                    {% if edit_user and edit_user.department == 'WRM' %}selected{% endif %}>
+                    WRM
+                    </option>
+
+                    <option value="BF"
+                    {% if edit_user and edit_user.department == 'BF' %}selected{% endif %}>
+                    BF
+                    </option>
+
+                    <option value="RMHP"
+                    {% if edit_user and edit_user.department == 'RMHP' %}selected{% endif %}>
+                    RMHP
+                    </option>
+
+                    <option value="PPM"
+                    {% if edit_user and edit_user.department == 'PPM' %}selected{% endif %}>
+                    PPM
+                    </option>
+
+                    <option value="LMMM"
+                    {% if edit_user and edit_user.department == 'LMMM' %}selected{% endif %}>
+                    LMMM
+                    </option>
+
+                    <option value="POWER PLANT"
+                    {% if edit_user and edit_user.department == 'POWER PLANT' %}selected{% endif %}>
+                    POWER PLANT
+                    </option>
+
+                    <option value="SAFETY"
+                    {% if edit_user and edit_user.department == 'SAFETY' %}selected{% endif %}>
+                    SAFETY
+                    </option>
+
+                    <option value="IT"
+                    {% if edit_user and edit_user.department == 'IT' %}selected{% endif %}>
+                    IT
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DESIGNATION -->
+
+            <div>
+
+                <label>Designation</label>
+
+                <input type="text"
+                name="designation"
+
+                value="{% if edit_user %}{{ edit_user.designation }}{% endif %}"
+
+                placeholder="Enter Designation">
+
+            </div>
+
+
+            <!-- ROLE -->
+
+            <div>
+
+                <label>Role</label>
+
+                <select name="role">
+
+                    <option value="SYS_ADMIN"
+                    {% if edit_user and edit_user.role == 'SYS_ADMIN' %}selected{% endif %}>
+                    SYS_ADMIN
+                    </option>
+
+                    <option value="DEPT_ADMIN"
+                    {% if edit_user and edit_user.role == 'DEPT_ADMIN' %}selected{% endif %}>
+                    DEPT_ADMIN
+                    </option>
+
+                    <option value="DEPT_USER"
+                    {% if edit_user and edit_user.role == 'DEPT_USER' %}selected{% endif %}>
+                    DEPT_USER
+                    </option>
+
+                    <option value="SHIFT_ENGINEER"
+                    {% if edit_user and edit_user.role == 'SHIFT_ENGINEER' %}selected{% endif %}>
+                    SHIFT_ENGINEER
+                    </option>
+
+                    <option value="MANAGER"
+                    {% if edit_user and edit_user.role == 'MANAGER' %}selected{% endif %}>
+                    MANAGER
+                    </option>
+
+                    <option value="SUPERVISOR"
+                    {% if edit_user and edit_user.role == 'SUPERVISOR' %}selected{% endif %}>
+                    SUPERVISOR
+                    </option>
+
+                    <option value="VIEWER"
+                    {% if edit_user and edit_user.role == 'VIEWER' %}selected{% endif %}>
+                    VIEWER
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div>
+
+                <label>Status</label>
+
+                <select name="status">
+
+                    <option value="ACTIVE"
+                    {% if edit_user and edit_user.status == 'ACTIVE' %}selected{% endif %}>
+                    ACTIVE
+                    </option>
+
+                    <option value="INACTIVE"
+                    {% if edit_user and edit_user.status == 'INACTIVE' %}selected{% endif %}>
+                    INACTIVE
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div style="margin-top:25px; display:flex; gap:15px; flex-wrap:wrap;">
+
+            {% if edit_user %}
+
+                <button type="submit"
+                class="btn">
+
+                    Update Employee
+
+                </button>
+
+            {% else %}
+
+                <button type="submit"
+                class="btn">
+
+                    Add Employee
+
+                </button>
+
+            {% endif %}
+
+
+            <a href="/user_management"
+            class="btn-clear">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- =========================
+EMPLOYEE TABLE
+========================= -->
+
+<div class="table-box">
+
+    <h2 style="margin-bottom:20px; color:#1f2d3d;">
+
+        Employee List
+
+    </h2>
+
+
+    <div class="user-table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>EMP NO</th>
+                    <th>NAME</th>
+                    <th>DEPARTMENT</th>
+                    <th>DESIGNATION</th>
+                    <th>ROLE</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>{{ user.emp_no }}</td>
+
+                    <td>{{ user.emp_name }}</td>
+
+                    <td>{{ user.department }}</td>
+
+                    <td>{{ user.designation }}</td>
+
+
+                    <!-- ROLE -->
+
+                    <td>
+
+                        <span class="role-box">
+
+                            {{ user.role }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if user.status == 'ACTIVE' %}
+
+                            <span class="active-status">
+
+                                ACTIVE
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="inactive-status">
+
+                                INACTIVE
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <!-- EDIT -->
+
+                            <a href="/edit_user/{{ user.id }}"
+                            class="edit-btn">
+
+                                Edit
+
+                            </a>
+
+
+                            <!-- ACTIVATE / DEACTIVATE -->
+
+                            {% if user.status == 'ACTIVE' %}
+
+                                <a href="/deactivate_user/{{ user.id }}"
+                                class="deactivate-btn">
+
+                                    Deactivate
+
+                                </a>
+
+                            {% else %}
+
+                                <a href="/activate_user/{{ user.id }}"
+                                class="activate-btn">
+
+                                    Activate
+
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
